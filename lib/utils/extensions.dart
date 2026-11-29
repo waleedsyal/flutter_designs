@@ -2,9 +2,6 @@ import 'package:intl/intl.dart';
 
 extension CurrencyFormatting on double {
   String get currency => NumberFormat.currency(symbol: '\$').format(this);
-
-  String get currencyCompact =>
-      NumberFormat.compactCurrency(symbol: '\$').format(this);
 }
 
 extension DateFormatting on DateTime {

@@ -10,6 +10,7 @@ import '../../../../common_widgets/round_action_button.dart';
 import '../../../../common_widgets/section_header.dart';
 import '../../../../common_widgets/shimmer_container.dart';
 import '../../../../common_widgets/transaction_tile.dart';
+import '../../../../constants/design_theme.dart';
 import '../../../../constants/theme_constants.dart';
 import '../../../../providers/providers.dart';
 import '../../../../utils/extensions.dart';
@@ -78,7 +79,11 @@ class _HomeTabState extends State<HomeTab> {
                   AppIconButton(
                     icon: Icons.notifications_none_rounded,
                     action:
-                        () => Navigator.pushNamed(context, Routes.notifications),
+                        () => Navigator.pushNamed(
+                          context,
+                          Routes.notifications,
+                          arguments: context.brand,
+                        ),
                   ),
                   ProfileAvatarWidget(
                     initials:
@@ -101,7 +106,11 @@ class _HomeTabState extends State<HomeTab> {
                         children: [
                           SectionHeader(
                             title: 'Recent Transactions',
-                            action: () => financeTabController.jumpToPage(2),
+                            action:
+                                () => FinanceBottomNavigationScreen.switchTab(
+                                  context,
+                                  2,
+                                ),
                           ),
                           transactionsList,
                         ],
@@ -117,20 +126,17 @@ class _HomeTabState extends State<HomeTab> {
     );
   }
 
-  Widget get balanceCard => AppCard(
-    bgColor: AppColors.cardIndigoStart,
+  Widget get balanceCard => Container(
     padding: EdgeInsets.all(20.spMin),
-    child: Container(
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.cardIndigoStart, AppColors.cardIndigoEnd],
-        ),
-        borderRadius: AppRoundBorder.circularXpx(pixel: 16),
+    decoration: BoxDecoration(
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [AppColors.cardIndigoStart, AppColors.cardIndigoEnd],
       ),
-      padding: EdgeInsets.all(4.spMin),
-      child: Column(
+      borderRadius: AppRoundBorder.circularXpx(pixel: 16),
+    ),
+    child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 4.spMin,
         children: [
@@ -191,7 +197,6 @@ class _HomeTabState extends State<HomeTab> {
           ),
         ],
       ),
-    ),
   );
 
   Widget get chartCard => AppCard(

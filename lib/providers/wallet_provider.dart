@@ -6,6 +6,7 @@ import '../models/models.dart';
 
 class WalletProvider extends ChangeNotifier {
   bool _isLoading = false;
+  bool _hasLoaded = false;
   double _balance = 0;
   List<WalletCard> _cards = [];
   List<Transaction> _transactions = [];
@@ -26,17 +27,12 @@ class WalletProvider extends ChangeNotifier {
 
   List<double> get weeklySpend => _weeklySpend;
 
-  double get totalIncome => _transactions
-      .where((t) => t.type == TransactionType.credit)
-      .fold(0, (sum, t) => sum + t.amount);
-
-  double get totalExpense => _transactions
-      .where((t) => t.type == TransactionType.debit)
-      .fold(0, (sum, t) => sum + t.amount);
-
   List<Transaction> get recentTransactions => _transactions.take(5).toList();
 
+  /// Loads the mock wallet once, so later visits keep sent payments and new cards.
   Future<void> fetchWallet() async {
+    if (_hasLoaded) return;
+    _hasLoaded = true;
     isLoading = true;
     await Future.delayed(const Duration(milliseconds: 900));
 

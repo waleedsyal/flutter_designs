@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../constants/design_theme.dart';
 import '../constants/theme_constants.dart';
 
 class AppTextField extends StatelessWidget {
@@ -84,6 +85,7 @@ class AppTextField extends StatelessWidget {
             contentPadding: contentPadding,
             prefixIcon: prefixIcon,
             suffIcon: suffixIcon,
+            focusColor: context.brand.primary,
           ),
         ),
         Visibility(

@@ -169,11 +169,12 @@ class AppInputDecoration {
     Widget? suffIcon,
     Color? fillColor,
     Color? hintColor,
+    Color focusColor = AppColors.primaryBrand,
   }) {
     return InputDecoration(
       focusedBorder: OutlineInputBorder(
         borderRadius: AppRoundBorder.circularXpx(pixel: borderRadius ?? 12),
-        borderSide: BorderSide(color: AppColors.primaryBrand, width: 1.spMin),
+        borderSide: BorderSide(color: focusColor, width: 1.spMin),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: AppRoundBorder.circularXpx(pixel: borderRadius ?? 12),

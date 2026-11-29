@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../common_widgets/custom_appbar.dart';
+import '../constants/design_theme.dart';
 import '../constants/theme_constants.dart';
 
 class _NotificationItem {
@@ -9,14 +10,16 @@ class _NotificationItem {
   final String title;
   final String subtitle;
   final String time;
-  final Color color;
+
+  /// Falls back to the brand color of the design.
+  final Color? color;
 
   const _NotificationItem({
     required this.icon,
     required this.title,
     required this.subtitle,
     required this.time,
-    required this.color,
+    this.color,
   });
 }
 
@@ -36,7 +39,6 @@ class NotificationsScreen extends StatelessWidget {
       title: 'Card Added',
       subtitle: 'Your Mastercard ending in 2210 was added',
       time: '1d ago',
-      color: AppColors.primaryBrand,
     ),
     _NotificationItem(
       icon: Icons.warning_amber_rounded,
@@ -68,6 +70,7 @@ class NotificationsScreen extends StatelessWidget {
               (context, index) => Divider(color: AppColors.mediumStroke),
           itemBuilder: (context, index) {
             final item = _items[index];
+            final color = item.color ?? context.brand.primary;
             return Padding(
               padding: EdgeInsets.symmetric(vertical: 8.spMin),
               child: Row(
@@ -78,10 +81,10 @@ class NotificationsScreen extends StatelessWidget {
                     height: 44.spMin,
                     width: 44.spMin,
                     decoration: BoxDecoration(
-                      color: item.color.withValues(alpha: 0.12),
+                      color: color.withValues(alpha: 0.12),
                       borderRadius: AppRoundBorder.circularXpx(pixel: 12),
                     ),
-                    child: Icon(item.icon, color: item.color, size: 20.spMin),
+                    child: Icon(item.icon, color: color, size: 20.spMin),
                   ),
                   Expanded(
                     child: Column(

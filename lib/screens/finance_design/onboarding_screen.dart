@@ -50,6 +50,12 @@ class _FinanceOnboardingScreenState extends State<FinanceOnboardingScreen> {
   ];
 
   @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.primaryWhite,

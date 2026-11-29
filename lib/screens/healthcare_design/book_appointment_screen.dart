@@ -21,6 +21,12 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
   final _searchController = TextEditingController();
 
   @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final query = _searchController.text.trim().toLowerCase();
 
@@ -48,10 +54,6 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                 onChange: (value) => setState(() {}),
                 prefixIcon: const Icon(
                   Icons.search_rounded,
-                  color: AppColors.tertiaryBlack,
-                ),
-                suffixIcon: const Icon(
-                  Icons.mic_none_rounded,
                   color: AppColors.tertiaryBlack,
                 ),
               ),

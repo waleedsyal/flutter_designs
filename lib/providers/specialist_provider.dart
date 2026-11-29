@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../constants/theme_constants.dart';
+import '../constants/design_theme.dart';
 import '../models/models.dart';
 
 class SpecialistProvider extends ChangeNotifier {
@@ -30,7 +30,7 @@ class SpecialistProvider extends ChangeNotifier {
         bio:
             'Dr. Sarah Kewin has over 10 years of experience diagnosing and '
             'treating seasonal and chronic allergies.',
-        avatarColor: AppColors.primaryBrand,
+        avatarColor: BrandColors.healthcarePrimary,
       ),
       Specialist(
         id: 2,

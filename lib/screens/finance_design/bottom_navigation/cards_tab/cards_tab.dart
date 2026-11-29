@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../common_widgets/app_card.dart';
 import '../../../../common_widgets/app_icon_button.dart';
 import '../../../../common_widgets/credit_card_widget.dart';
 import '../../../../common_widgets/round_action_button.dart';
@@ -20,6 +19,12 @@ class CardsTab extends StatefulWidget {
 class _CardsTabState extends State<CardsTab> {
   final PageController _controller = PageController(viewportFraction: 0.9);
   int _page = 0;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -100,31 +105,6 @@ class _CardsTabState extends State<CardsTab> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     spacing: 16.spMin,
                     children: [
-                      Text('Card Actions', style: AppTextStyle.poppinsW600(16)),
-                      Row(
-                        spacing: 12.spMin,
-                        children: [
-                          Expanded(
-                            child: _actionTile(
-                              icon: Icons.ac_unit_rounded,
-                              label: 'Freeze',
-                            ),
-                          ),
-                          Expanded(
-                            child: _actionTile(
-                              icon: Icons.visibility_outlined,
-                              label: 'Details',
-                            ),
-                          ),
-                          Expanded(
-                            child: _actionTile(
-                              icon: Icons.settings_outlined,
-                              label: 'Limits',
-                            ),
-                          ),
-                        ],
-                      ),
-                      AppSpacing.verticalXSpacing(space: 4),
                       RoundActionButton(
                         text: 'Add New Card',
                         bgColor: AppColors.quaternaryBrand,
@@ -144,19 +124,6 @@ class _CardsTabState extends State<CardsTab> {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _actionTile({required IconData icon, required String label}) {
-    return AppCard(
-      padding: EdgeInsets.symmetric(vertical: 16.spMin),
-      child: Column(
-        spacing: 8.spMin,
-        children: [
-          Icon(icon, color: AppColors.primaryBrand),
-          Text(label, style: AppTextStyle.interW600(12)),
-        ],
       ),
     );
   }

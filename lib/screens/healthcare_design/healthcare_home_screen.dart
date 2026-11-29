@@ -7,6 +7,7 @@ import '../../common_widgets/app_icon_button.dart';
 import '../../common_widgets/round_action_button.dart';
 import '../../common_widgets/section_header.dart';
 import '../../common_widgets/shimmer_container.dart';
+import '../../constants/design_theme.dart';
 import '../../constants/theme_constants.dart';
 import '../../providers/providers.dart';
 import '../../utils/routes.dart';
@@ -58,7 +59,11 @@ class _HealthcareHomeScreenState extends State<HealthcareHomeScreen> {
                   ),
                   AppIconButton(
                     icon: Icons.notifications_none_rounded,
-                    action: () => Navigator.pushNamed(context, Routes.notifications),
+                    action: () => Navigator.pushNamed(
+                          context,
+                          Routes.notifications,
+                          arguments: context.brand,
+                        ),
                   ),
                 ],
               ),
@@ -68,7 +73,7 @@ class _HealthcareHomeScreenState extends State<HealthcareHomeScreen> {
                     spacing: 20.spMin,
                     children: [
                       AppCard(
-                        bgColor: AppColors.primaryBrand,
+                        bgColor: context.brand.primary,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           spacing: 12.spMin,
@@ -84,7 +89,7 @@ class _HealthcareHomeScreenState extends State<HealthcareHomeScreen> {
                               'Search, compare and book trusted doctors in just a few taps.',
                               style: AppTextStyle.interW400(
                                 13,
-                                fontColor: AppColors.tertiaryWhite,
+                                fontColor: AppColors.primaryWhite.withValues(alpha: 0.8),
                               ),
                             ),
                             RoundActionButton(
@@ -92,7 +97,7 @@ class _HealthcareHomeScreenState extends State<HealthcareHomeScreen> {
                               height: 44,
                               haveLowestWidth: true,
                               bgColor: AppColors.primaryWhite,
-                              textColor: AppColors.primaryBrand,
+                              textColor: context.brand.primary,
                               action:
                                   () => Navigator.pushNamed(
                                     context,

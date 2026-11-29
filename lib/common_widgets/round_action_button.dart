@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../constants/design_theme.dart';
 import '../constants/theme_constants.dart';
 
 class RoundActionButton extends StatelessWidget {
@@ -10,7 +11,7 @@ class RoundActionButton extends StatelessWidget {
   final String text;
   final Widget? icon;
   final double? elevation;
-  final Color bgColor;
+  final Color? bgColor;
   final Color textColor;
   final BorderRadius? borderRadius;
   final BorderSide? border;
@@ -27,7 +28,7 @@ class RoundActionButton extends StatelessWidget {
     this.width = double.infinity,
     this.elevation,
     this.icon,
-    this.bgColor = AppColors.primaryBrand,
+    this.bgColor,
     this.textColor = Colors.white,
     this.fontSize,
     this.padding,
@@ -54,7 +55,9 @@ class RoundActionButton extends StatelessWidget {
         style: ButtonStyle(
           elevation: WidgetStateProperty.all(elevation ?? 0),
           padding: WidgetStateProperty.all(EdgeInsets.zero),
-          backgroundColor: WidgetStateProperty.all(bgColor),
+          backgroundColor: WidgetStateProperty.all(
+            bgColor ?? context.brand.primary,
+          ),
           shape: WidgetStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
               side: border ?? BorderSide.none,

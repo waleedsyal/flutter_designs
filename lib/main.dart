@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import 'constants/data_constants.dart';
-import 'constants/theme_constants.dart';
+import 'constants/design_theme.dart';
 import 'providers/providers.dart';
 import 'utils/routes.dart';
 
@@ -31,19 +31,7 @@ class MyApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             navigatorKey: navigatorKey,
             title: Constants.appName,
-            theme: ThemeData(
-              appBarTheme: const AppBarTheme(
-                centerTitle: false,
-                surfaceTintColor: Colors.transparent,
-                backgroundColor: AppColors.primaryWhite,
-                elevation: 0,
-                shadowColor: Colors.transparent,
-              ),
-              scaffoldBackgroundColor: AppColors.primaryWhite,
-              canvasColor: AppColors.primaryWhite,
-              primaryColor: AppColors.primaryBrand,
-              useMaterial3: true,
-            ),
+            theme: DesignTheme.base,
             onGenerateRoute: RouteGenerator.generateRoute,
           ),
         );

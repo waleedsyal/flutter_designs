@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../common_widgets/app_card.dart';
 import '../../../../common_widgets/profile_avatar_widget.dart';
+import '../../../../constants/design_theme.dart';
 import '../../../../constants/theme_constants.dart';
 import '../../../../providers/providers.dart';
 import '../../../../utils/routes.dart';
@@ -67,33 +68,14 @@ class ProfileTab extends StatelessWidget {
                         child: Column(
                           children: [
                             _tile(
-                              icon: Icons.person_outline_rounded,
-                              title: 'Personal Information',
-                              action: () {},
-                            ),
-                            _tile(
                               icon: Icons.notifications_none_rounded,
                               title: 'Notifications',
                               action:
                                   () => Navigator.pushNamed(
                                     context,
                                     Routes.notifications,
+                                    arguments: context.brand,
                                   ),
-                            ),
-                            _tile(
-                              icon: Icons.lock_outline_rounded,
-                              title: 'Security',
-                              action: () {},
-                            ),
-                            _tile(
-                              icon: Icons.credit_card_outlined,
-                              title: 'Payment Methods',
-                              action: () {},
-                            ),
-                            _tile(
-                              icon: Icons.help_outline_rounded,
-                              title: 'Help & Support',
-                              action: () {},
                             ),
                             _tile(
                               icon: Icons.logout_rounded,

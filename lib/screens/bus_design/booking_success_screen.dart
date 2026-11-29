@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../common_widgets/app_card.dart';
 import '../../common_widgets/round_action_button.dart';
 import '../../constants/data_constants.dart';
+import '../../constants/design_theme.dart';
 import '../../constants/enums.dart';
 import '../../constants/theme_constants.dart';
 import '../../models/models.dart';
@@ -70,7 +71,7 @@ class BusBookingSuccessScreen extends StatelessWidget {
                     _row(
                       'Total Paid',
                       (bus.price + Constants.busServiceFee).currency,
-                      valueColor: AppColors.primaryBrand,
+                      valueColor: context.brand.primary,
                     ),
                   ],
                 ),

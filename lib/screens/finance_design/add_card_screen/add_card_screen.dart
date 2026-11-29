@@ -42,6 +42,15 @@ class _FinanceAddCardScreenState extends State<FinanceAddCardScreen> {
   }
 
   @override
+  void dispose() {
+    nameController.dispose();
+    numberController.dispose();
+    expiryController.dispose();
+    cvvController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.primaryWhite,

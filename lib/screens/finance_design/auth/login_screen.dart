@@ -23,6 +23,13 @@ class _FinanceLoginScreenState extends State<FinanceLoginScreen> {
   String emailError = '', passwordError = '';
 
   @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.primaryWhite,
@@ -88,20 +95,7 @@ class _FinanceLoginScreenState extends State<FinanceLoginScreen> {
                           ),
                         ),
                       ),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: TextButton(
-                          onPressed: () {},
-                          child: Text(
-                            'Forgot password?',
-                            style: AppTextStyle.interW600(
-                              13,
-                              fontColor: AppColors.primaryBrand,
-                            ),
-                          ),
-                        ),
-                      ),
-                      AppSpacing.verticalXSpacing(space: 12),
+                      AppSpacing.verticalXSpacing(space: 24),
                       Consumer<FinanceUserProvider>(
                         builder:
                             (context, provider, _) => RoundActionButton(

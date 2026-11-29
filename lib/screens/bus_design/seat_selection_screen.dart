@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../common_widgets/custom_appbar.dart';
 import '../../common_widgets/round_action_button.dart';
 import '../../constants/enums.dart';
+import '../../constants/design_theme.dart';
 import '../../constants/theme_constants.dart';
 import '../../models/models.dart';
 import '../../providers/providers.dart';
@@ -27,6 +28,7 @@ class BusSeatSelectionScreen extends StatelessWidget {
           builder: (context, provider, _) {
             final seats = provider.seatsFor(bus);
             final selectedSeat = provider.selectedSeat(bus);
+            final brand = context.brand;
             return Column(
               children: [
                 Expanded(
@@ -36,10 +38,10 @@ class BusSeatSelectionScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: 16.spMin,
                       children: [
-                        _tripSummary(),
+                        _tripSummary(brand),
                         _genderToggle(provider),
-                        _legend(),
-                        _seatMap(provider, seats),
+                        _legend(brand),
+                        _seatMap(provider, seats, brand),
                       ],
                     ),
                   ),
@@ -53,7 +55,7 @@ class BusSeatSelectionScreen extends StatelessWidget {
     );
   }
 
-  Widget _tripSummary() {
+  Widget _tripSummary(BrandColors brand) {
     return Container(
       padding: EdgeInsets.all(14.spMin),
       decoration: BoxDecoration(
@@ -82,7 +84,7 @@ class BusSeatSelectionScreen extends StatelessWidget {
             bus.price.currency,
             style: AppTextStyle.poppinsW600(
               16,
-              fontColor: AppColors.primaryBrand,
+              fontColor: brand.primary,
             ),
           ),
         ],
@@ -136,7 +138,7 @@ class BusSeatSelectionScreen extends StatelessWidget {
     );
   }
 
-  Widget _legend() {
+  Widget _legend(BrandColors brand) {
     Widget item(Color color, String label, {bool outline = false}) => Row(
       spacing: 6.spMin,
       children: [
@@ -163,14 +165,18 @@ class BusSeatSelectionScreen extends StatelessWidget {
       runSpacing: 8.spMin,
       children: [
         item(AppColors.primaryWhite, 'Available', outline: true),
-        item(AppColors.primaryBrand, 'Selected'),
+        item(brand.primary, 'Selected'),
         item(SeatGender.male.color, 'Booked (M)'),
         item(SeatGender.female.color, 'Booked (F)'),
       ],
     );
   }
 
-  Widget _seatMap(BusProvider provider, List<BusSeat> seats) {
+  Widget _seatMap(
+    BusProvider provider,
+    List<BusSeat> seats,
+    BrandColors brand,
+  ) {
     final rows = <int, List<BusSeat>>{};
     for (final seat in seats) {
       final row = int.parse(
@@ -204,7 +210,7 @@ class BusSeatSelectionScreen extends StatelessWidget {
                   children:
                       entry.value
                           .take(2)
-                          .map((seat) => _seatBox(provider, seat))
+                          .map((seat) => _seatBox(provider, seat, brand))
                           .toList(),
                 ),
                 SizedBox(width: 24.spMin),
@@ -213,7 +219,7 @@ class BusSeatSelectionScreen extends StatelessWidget {
                   children:
                       entry.value
                           .skip(2)
-                          .map((seat) => _seatBox(provider, seat))
+                          .map((seat) => _seatBox(provider, seat, brand))
                           .toList(),
                 ),
               ],
@@ -224,14 +230,14 @@ class BusSeatSelectionScreen extends StatelessWidget {
     );
   }
 
-  Widget _seatBox(BusProvider provider, BusSeat seat) {
+  Widget _seatBox(BusProvider provider, BusSeat seat, BrandColors brand) {
     Color bgColor = AppColors.primaryWhite;
     Color borderColor = AppColors.mediumStroke;
     Color textColor = AppColors.secondaryBlack;
 
     if (seat.status == SeatStatus.selected) {
-      bgColor = AppColors.primaryBrand;
-      borderColor = AppColors.primaryBrand;
+      bgColor = brand.primary;
+      borderColor = brand.primary;
       textColor = AppColors.primaryWhite;
     } else if (seat.status == SeatStatus.booked && seat.gender != null) {
       bgColor = seat.gender!.color;
@@ -301,7 +307,7 @@ class BusSeatSelectionScreen extends StatelessWidget {
               bgColor:
                   selectedSeat == null
                       ? AppColors.disabledColor
-                      : AppColors.primaryBrand,
+                      : context.brand.primary,
               action:
                   selectedSeat == null
                       ? null

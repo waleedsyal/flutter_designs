@@ -84,21 +84,9 @@ class FinanceTransactionDetailScreen extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              Row(
-                spacing: 12.spMin,
-                children: [
-                  Expanded(
-                    child: RoundActionButton(
-                      text: 'Share Receipt',
-                      bgColor: AppColors.quaternaryBrand,
-                      textColor: AppColors.primaryBrand,
-                      action: () {},
-                    ),
-                  ),
-                  Expanded(
-                    child: RoundActionButton(text: 'Done', action: () => Navigator.pop(context)),
-                  ),
-                ],
+              RoundActionButton(
+                text: 'Done',
+                action: () => Navigator.pop(context),
               ),
             ],
           ),

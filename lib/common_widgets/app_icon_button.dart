@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../constants/design_theme.dart';
 import '../constants/theme_constants.dart';
 
 class AppIconButton extends StatelessWidget {
@@ -32,14 +33,14 @@ class AppIconButton extends StatelessWidget {
           width: size.spMin,
           decoration: BoxDecoration(
             borderRadius: AppRoundBorder.circularXpx(pixel: borderRadius),
-            color: bgColor ?? AppColors.quaternaryBrand,
+            color: bgColor ?? context.brand.quaternary,
             border: border,
           ),
           child: Center(
             child: Icon(
               icon,
               size: iconSize.spMin,
-              color: iconColor ?? AppColors.primaryBrand,
+              color: iconColor ?? context.brand.primary,
             ),
           ),
         ),

@@ -6,6 +6,7 @@ class AppDesign {
   final IconData icon;
   final Color accentColor;
   final String route;
+  final List<String> tags;
 
   const AppDesign({
     required this.title,
@@ -13,5 +14,6 @@ class AppDesign {
     required this.icon,
     required this.accentColor,
     required this.route,
+    required this.tags,
   });
 }

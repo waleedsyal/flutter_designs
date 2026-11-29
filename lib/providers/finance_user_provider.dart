@@ -6,8 +6,6 @@ class FinanceUserProvider extends ChangeNotifier {
   FinanceUser _user = const FinanceUser();
   bool _isLoading = false;
 
-  bool get isLoggedIn => _user.isLoggedIn;
-
   FinanceUser get user => _user;
 
   set user(FinanceUser value) {

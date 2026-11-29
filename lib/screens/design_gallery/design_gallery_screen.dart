@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../common_widgets/app_card.dart';
 import '../../constants/data_constants.dart';
+import '../../constants/design_theme.dart';
 import '../../constants/theme_constants.dart';
 import '../../models/models.dart';
 import '../../utils/routes.dart';
@@ -10,27 +11,30 @@ import '../../utils/routes.dart';
 class DesignGalleryScreen extends StatelessWidget {
   const DesignGalleryScreen({super.key});
 
-  static const List<AppDesign> _designs = [
+  static final List<AppDesign> _designs = [
     AppDesign(
       title: 'Finly Wallet',
       subtitle: 'Personal finance, cards & payments',
       icon: Icons.account_balance_wallet_rounded,
       accentColor: AppColors.primaryBrand,
       route: Routes.financeOnboarding,
+      tags: ['Charts', 'Multi-step flow', 'Form validation'],
     ),
     AppDesign(
       title: 'Health Care App',
       subtitle: 'Book appointments & chat with specialists',
       icon: Icons.local_hospital_rounded,
-      accentColor: Color(0xff2E86DE),
+      accentColor: BrandColors.healthcare.primary,
       route: Routes.healthcareHome,
+      tags: ['Live search', 'Shimmer loading'],
     ),
     AppDesign(
       title: 'Bus Booking',
       subtitle: 'Pick a date, choose a seat & book your ride',
       icon: Icons.directions_bus_filled_rounded,
-      accentColor: Color(0xffFF8A5C),
+      accentColor: BrandColors.bus.primary,
       route: Routes.busHome,
+      tags: ['Seat map', 'Booking flow'],
     ),
     AppDesign(
       title: 'E-Commerce Store',
@@ -38,6 +42,7 @@ class DesignGalleryScreen extends StatelessWidget {
       icon: Icons.shopping_bag_rounded,
       accentColor: Color(0xff1F4E79),
       route: Routes.ecommerceProducts,
+      tags: ['REST API', 'Hero animation', 'Infinite scroll'],
     ),
   ];
 
@@ -105,6 +110,17 @@ class DesignGalleryScreen extends StatelessWidget {
                     fontColor: AppColors.tertiaryBlack,
                   ),
                 ),
+                Padding(
+                  padding: EdgeInsets.only(top: 6.spMin),
+                  child: Wrap(
+                    spacing: 6.spMin,
+                    runSpacing: 6.spMin,
+                    children: [
+                      for (final tag in design.tags)
+                        _tag(tag, design.accentColor),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
@@ -117,4 +133,16 @@ class DesignGalleryScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget _tag(String label, Color color) => Container(
+    padding: EdgeInsets.symmetric(horizontal: 8.spMin, vertical: 2.spMin),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: 0.1),
+      borderRadius: AppRoundBorder.circularXpx(pixel: 20),
+    ),
+    child: Text(
+      label,
+      style: AppTextStyle.interW600(10, fontColor: color),
+    ),
+  );
 }

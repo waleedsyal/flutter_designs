@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../common_widgets/app_card.dart';
 import '../../common_widgets/custom_appbar.dart';
 import '../../common_widgets/round_action_button.dart';
+import '../../constants/design_theme.dart';
 import '../../constants/theme_constants.dart';
 import '../../models/models.dart';
 import '../../utils/extensions.dart';
@@ -98,7 +99,7 @@ class SpecialistDetailScreen extends StatelessWidget {
                       specialist.price.currency,
                       style: AppTextStyle.poppinsW700(
                         18,
-                        fontColor: AppColors.primaryBrand,
+                        fontColor: context.brand.primary,
                       ),
                     ),
                   ],
@@ -130,7 +131,7 @@ class SpecialistDetailScreen extends StatelessWidget {
                                 'Done',
                                 style: AppTextStyle.interW600(
                                   14,
-                                  fontColor: AppColors.primaryBrand,
+                                  fontColor: context.brand.primary,
                                 ),
                               ),
                             ),

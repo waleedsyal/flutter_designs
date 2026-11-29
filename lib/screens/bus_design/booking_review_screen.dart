@@ -6,6 +6,7 @@ import '../../common_widgets/app_card.dart';
 import '../../common_widgets/custom_appbar.dart';
 import '../../common_widgets/round_action_button.dart';
 import '../../constants/data_constants.dart';
+import '../../constants/design_theme.dart';
 import '../../constants/enums.dart';
 import '../../constants/theme_constants.dart';
 import '../../models/models.dart';
@@ -74,7 +75,7 @@ class BusBookingReviewScreen extends StatelessWidget {
                                 width: 44.spMin,
                                 decoration: BoxDecoration(
                                   color: (seat?.gender?.color ??
-                                          AppColors.primaryBrand)
+                                          context.brand.primary)
                                       .withValues(alpha: 0.12),
                                   borderRadius: AppRoundBorder.circularXpx(
                                     pixel: 12,
@@ -84,7 +85,7 @@ class BusBookingReviewScreen extends StatelessWidget {
                                   seat?.gender?.icon ?? Icons.event_seat_rounded,
                                   color:
                                       seat?.gender?.color ??
-                                      AppColors.primaryBrand,
+                                      context.brand.primary,
                                 ),
                               ),
                               AppSpacing.horizontalXSpacing(space: 12),
@@ -124,7 +125,7 @@ class BusBookingReviewScreen extends StatelessWidget {
                               _row(
                                 'Total',
                                 total.currency,
-                                valueColor: AppColors.primaryBrand,
+                                valueColor: context.brand.primary,
                               ),
                             ],
                           ),

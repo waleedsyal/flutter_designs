@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../common_screens/notifications_screen.dart';
+import '../constants/design_theme.dart';
 import '../models/models.dart';
 import '../screens/screens.dart';
 
@@ -121,21 +122,39 @@ class RouteGenerator {
         break;
 
       case Routes.ecommerceProducts:
-        widget = Theme(
-          data: EcommerceTheme.theme,
-          child: const ProductsScreen(),
-        );
+        widget = const ProductsScreen();
         break;
       case Routes.ecommerceProductDetail:
-        widget = Theme(
-          data: EcommerceTheme.theme,
-          child: ProductDetailScreen(product: settings.arguments as Product),
-        );
+        widget = ProductDetailScreen(product: settings.arguments as Product);
         break;
 
       default:
         widget = const SplashScreen();
     }
-    return MaterialPageRoute(builder: (context) => widget, settings: settings);
+    final theme = _themeFor(settings);
+    return MaterialPageRoute(
+      builder:
+          (context) =>
+              theme == null ? widget : Theme(data: theme, child: widget),
+      settings: settings,
+    );
+  }
+
+  /// The theme of the design a route belongs to, or null for the app shell.
+  static ThemeData? _themeFor(RouteSettings settings) {
+    final name = settings.name ?? '';
+    // Shared by several designs, so the caller passes its colors along.
+    if (name == Routes.notifications) {
+      return DesignTheme.of(
+        settings.arguments as BrandColors? ?? BrandColors.finly,
+      );
+    }
+    if (name.startsWith('/healthcare_')) {
+      return DesignTheme.of(BrandColors.healthcare);
+    }
+    if (name.startsWith('/finance_')) return DesignTheme.of(BrandColors.finly);
+    if (name.startsWith('/bus_')) return DesignTheme.of(BrandColors.bus);
+    if (name.startsWith('/ecommerce_')) return EcommerceTheme.theme;
+    return null;
   }
 }

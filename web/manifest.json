@@ -1,6 +1,6 @@
 {
-    "name": "finly",
-    "short_name": "finly",
+    "name": "flutter_designs",
+    "short_name": "flutter_designs",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

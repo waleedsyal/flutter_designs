@@ -6,6 +6,7 @@ import '../../common_widgets/app_card.dart';
 import '../../common_widgets/custom_appbar.dart';
 import '../../common_widgets/round_action_button.dart';
 import '../../common_widgets/shimmer_container.dart';
+import '../../constants/design_theme.dart';
 import '../../constants/theme_constants.dart';
 import '../../models/models.dart';
 import '../../providers/providers.dart';
@@ -56,7 +57,7 @@ class _BusHomeScreenState extends State<BusHomeScreen> {
             spacing: 16.spMin,
             children: [
               AppCard(
-                bgColor: AppColors.primaryBrand,
+                bgColor: context.brand.primary,
                 child: Row(
                   spacing: 12.spMin,
                   children: [
@@ -81,7 +82,7 @@ class _BusHomeScreenState extends State<BusHomeScreen> {
                             'Pick a date to see available buses',
                             style: AppTextStyle.interW400(
                               12,
-                              fontColor: AppColors.tertiaryWhite,
+                              fontColor: AppColors.primaryWhite.withValues(alpha: 0.8),
                             ),
                           ),
                         ],
@@ -140,11 +141,11 @@ class _BusHomeScreenState extends State<BusHomeScreen> {
       child: Container(
         width: 56.spMin,
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primaryBrand : AppColors.primaryWhite,
+          color: isSelected ? context.brand.primary : AppColors.primaryWhite,
           borderRadius: AppRoundBorder.circularXpx(pixel: 14),
           border: Border.all(
             color:
-                isSelected ? AppColors.primaryBrand : AppColors.mediumStroke,
+                isSelected ? context.brand.primary : AppColors.mediumStroke,
           ),
         ),
         child: Column(
@@ -157,7 +158,7 @@ class _BusHomeScreenState extends State<BusHomeScreen> {
                 11,
                 fontColor:
                     isSelected
-                        ? AppColors.tertiaryWhite
+                        ? AppColors.primaryWhite.withValues(alpha: 0.8)
                         : AppColors.tertiaryBlack,
               ),
             ),
@@ -221,14 +222,14 @@ class _BusHomeScreenState extends State<BusHomeScreen> {
               vertical: 3.spMin,
             ),
             decoration: BoxDecoration(
-              color: AppColors.quaternaryBrand,
+              color: context.brand.quaternary,
               borderRadius: AppRoundBorder.circularXpx(pixel: 8),
             ),
             child: Text(
               bus.busType,
               style: AppTextStyle.interW600(
                 11,
-                fontColor: AppColors.primaryBrand,
+                fontColor: context.brand.primary,
               ),
             ),
           ),
@@ -287,7 +288,7 @@ class _BusHomeScreenState extends State<BusHomeScreen> {
                 '${bus.price.currency} / seat',
                 style: AppTextStyle.poppinsW600(
                   15,
-                  fontColor: AppColors.primaryBrand,
+                  fontColor: context.brand.primary,
                 ),
               ),
               RoundActionButton(

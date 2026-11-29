@@ -6,10 +6,14 @@ import 'home_tab/home_tab.dart';
 import 'profile_tab/profile_tab.dart';
 import 'transactions_tab/transactions_tab.dart';
 
-final PageController financeTabController = PageController();
-
 class FinanceBottomNavigationScreen extends StatefulWidget {
   const FinanceBottomNavigationScreen({super.key});
+
+  /// Switches tabs from any widget inside this screen.
+  static void switchTab(BuildContext context, int index) =>
+      context
+          .findAncestorStateOfType<_FinanceBottomNavigationScreenState>()
+          ?.changeTab(index);
 
   @override
   State<FinanceBottomNavigationScreen> createState() =>
@@ -18,7 +22,14 @@ class FinanceBottomNavigationScreen extends StatefulWidget {
 
 class _FinanceBottomNavigationScreenState
     extends State<FinanceBottomNavigationScreen> {
+  final PageController _tabController = PageController();
   int currentTabIndex = 0;
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +75,7 @@ class _FinanceBottomNavigationScreenState
       ),
       body: PageView(
         physics: const NeverScrollableScrollPhysics(),
-        controller: financeTabController,
+        controller: _tabController,
         onPageChanged: (index) => setState(() => currentTabIndex = index),
         children: const [HomeTab(), CardsTab(), TransactionsTab(), ProfileTab()],
       ),
@@ -73,6 +84,6 @@ class _FinanceBottomNavigationScreenState
 
   void changeTab(int index) {
     setState(() => currentTabIndex = index);
-    financeTabController.jumpToPage(index);
+    _tabController.jumpToPage(index);
   }
 }

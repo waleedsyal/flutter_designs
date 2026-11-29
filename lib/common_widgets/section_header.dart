@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../constants/design_theme.dart';
 import '../constants/theme_constants.dart';
 
 class SectionHeader extends StatelessWidget {
@@ -25,7 +26,10 @@ class SectionHeader extends StatelessWidget {
             onTap: action,
             child: Text(
               actionText,
-              style: AppTextStyle.interW600(13, fontColor: AppColors.primaryBrand),
+              style: AppTextStyle.interW600(
+                13,
+                fontColor: context.brand.primary,
+              ),
             ),
           ),
       ],

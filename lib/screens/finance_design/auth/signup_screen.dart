@@ -19,6 +19,14 @@ class _FinanceSignupScreenState extends State<FinanceSignupScreen> {
   bool showPassword = false;
 
   @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.primaryWhite,

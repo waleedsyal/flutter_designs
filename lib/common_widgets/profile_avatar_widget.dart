@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../constants/design_theme.dart';
 import '../constants/theme_constants.dart';
 
 class ProfileAvatarWidget extends StatelessWidget {
   final String initials;
   final double size;
   final Function()? action;
-  final Color bgColor;
+  final Color? bgColor;
 
   const ProfileAvatarWidget({
     super.key,
     required this.initials,
     this.size = 44,
     this.action,
-    this.bgColor = AppColors.primaryBrand,
+    this.bgColor,
   });
 
   @override
@@ -24,7 +25,10 @@ class ProfileAvatarWidget extends StatelessWidget {
       child: Container(
         height: size.spMin,
         width: size.spMin,
-        decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
+        decoration: BoxDecoration(
+          color: bgColor ?? context.brand.primary,
+          shape: BoxShape.circle,
+        ),
         child: Center(
           child: Text(
             initials,

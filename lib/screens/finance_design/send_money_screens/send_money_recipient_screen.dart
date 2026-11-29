@@ -36,6 +36,12 @@ class _FinanceSendMoneyRecipientScreenState
   ];
 
   @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final query = _searchController.text.trim().toLowerCase();
     final filtered =

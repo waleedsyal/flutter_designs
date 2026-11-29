@@ -10,6 +10,4 @@ class FinanceUser {
     this.email = '',
     this.initials = '',
   });
-
-  bool get isLoggedIn => id > -1;
 }
