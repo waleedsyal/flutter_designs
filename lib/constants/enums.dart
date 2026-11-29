@@ -93,3 +93,36 @@ extension CardBrandExt on CardBrand {
     }
   }
 }
+
+enum SeatGender { male, female }
+
+extension SeatGenderExt on SeatGender {
+  String get title {
+    switch (this) {
+      case SeatGender.male:
+        return 'Male';
+      case SeatGender.female:
+        return 'Female';
+    }
+  }
+
+  IconData get icon {
+    switch (this) {
+      case SeatGender.male:
+        return Icons.male_rounded;
+      case SeatGender.female:
+        return Icons.female_rounded;
+    }
+  }
+
+  Color get color {
+    switch (this) {
+      case SeatGender.male:
+        return const Color(0xff4FA1FF);
+      case SeatGender.female:
+        return const Color(0xffFF6FA5);
+    }
+  }
+}
+
+enum SeatStatus { available, booked, selected }

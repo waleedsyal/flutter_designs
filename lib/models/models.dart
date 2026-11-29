@@ -1,5 +1,9 @@
 export 'app_design/app_design.dart';
+export 'bus/bus.dart';
+export 'bus_seat/bus_seat.dart';
 export 'finance_user/finance_user.dart';
+export 'product/product.dart';
+export 'product/products_page.dart';
 export 'specialist/specialist.dart';
 export 'transaction/transaction.dart';
 export 'wallet_card/wallet_card.dart';

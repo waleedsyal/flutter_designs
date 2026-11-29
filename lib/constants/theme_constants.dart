@@ -4,51 +4,42 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
-  // Primary Black
   static const Color primaryBlack = Color(0xff1A1B25);
   static const Color secondaryBlack = Color(0xff5C5F70);
   static const Color tertiaryBlack = Color(0xff9A9CB0);
   static const Color quaternaryBlack = Color(0xffE4E5EC);
 
-  // Primary White
   static const Color primaryWhite = Color(0xffffffff);
   static const Color secondaryWhite = Color(0xffD6D8E4);
   static const Color tertiaryWhite = Color(0xffA7A9BC);
   static const Color quaternaryWhite = Color(0xff7A7C93);
 
-  // Primary Brand
   static const Color primaryBrand = Color(0xff4F46E5);
   static const Color secondaryBrand = Color(0xff7C74EF);
   static const Color tertiaryBrand = Color(0xffC7C2F9);
   static const Color quaternaryBrand = Color(0xffEEEDFC);
 
-  // Primary Background
   static const Color primaryBackground = Color(0xffF6F6FB);
   static const Color secondaryBackground = Color(0xffEEEEF6);
   static const Color tertiaryBackground = Color(0xffDCDCE8);
   static const Color disabledColor = Color(0xffCBCACE);
 
-  // Stroke Colors
   static const Color lightStroke = Color(0xffF5F5FA);
   static const Color mediumStroke = Color(0xffEDEDF5);
   static const Color darkStroke = Color(0xffE0E0EC);
 
-  // Chip Colors
   static const Color errorChip = Color(0xffFF4757);
   static const Color successChip = Color(0xff2ED573);
   static const Color informationChip = Color(0xff4FA1FF);
   static const Color warningChip = Color(0xffFFB020);
 
-  // Chip Background Colors
   static const Color errorChipBg = Color(0xffFFE3E5);
   static const Color successChipBg = Color(0xffDCFCE9);
   static const Color informationChipBg = Color(0xffDFEEFF);
   static const Color warningChipBg = Color(0xffFFF3DC);
 
-  // Screen Background
   static const Color screenBg = Color(0xffF8F8FC);
 
-  // Card gradient accents (payment cards)
   static const Color cardIndigoStart = Color(0xff5B4FE9);
   static const Color cardIndigoEnd = Color(0xff2E27A8);
   static const Color cardSlateStart = Color(0xff2D3142);

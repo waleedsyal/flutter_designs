@@ -22,8 +22,10 @@ Live so far:
 - **Health Care App** (`screens/healthcare_design`) — home screen with a "Find Best Specialists" hero, a Book
   Appointment screen with search + a doctor grid, and a doctor detail screen. Mirrors the `HealthCare App Design`
   screenshot below, rebuilt as real, running code instead of a static mockup.
+- **E-Commerce Store** (`screens/ecommerce_design`) — product grid from the public DummyJSON API with infinite
+  scroll, pull to refresh, shimmer loading, and a hero animation into a swipeable product detail screen.
 
-It runs entirely on mock data (no backend required):
+No backend setup is needed. The E-Commerce Store needs an internet connection; the other designs use mock data:
 
 ```bash
 flutter pub get

@@ -25,6 +25,20 @@ class DesignGalleryScreen extends StatelessWidget {
       accentColor: Color(0xff2E86DE),
       route: Routes.healthcareHome,
     ),
+    AppDesign(
+      title: 'Bus Booking',
+      subtitle: 'Pick a date, choose a seat & book your ride',
+      icon: Icons.directions_bus_filled_rounded,
+      accentColor: Color(0xffFF8A5C),
+      route: Routes.busHome,
+    ),
+    AppDesign(
+      title: 'E-Commerce Store',
+      subtitle: 'Live product catalog with hero animations',
+      icon: Icons.shopping_bag_rounded,
+      accentColor: Color(0xff1F4E79),
+      route: Routes.ecommerceProducts,
+    ),
   ];
 
   @override

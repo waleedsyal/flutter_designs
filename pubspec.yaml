@@ -41,6 +41,8 @@ dependencies:
   fl_chart: ^0.69.2
   fluttertoast: ^8.2.10
   shimmer: ^3.0.0
+  dio: ^5.11.1
+  cached_network_image: ^3.4.1
 
 dev_dependencies:
   flutter_test:

@@ -21,8 +21,10 @@ class MyApp extends StatelessWidget {
       builder: (_, child) {
         return MultiProvider(
           providers: [
+            ChangeNotifierProvider(create: (_) => BusProvider()),
             ChangeNotifierProvider(create: (_) => SpecialistProvider()),
             ChangeNotifierProvider(create: (_) => FinanceUserProvider()),
+            ChangeNotifierProvider(create: (_) => ProductsProvider()),
             ChangeNotifierProvider(create: (_) => WalletProvider()),
           ],
           child: MaterialApp(
